@@ -1,0 +1,9 @@
+[workspace]
+members = [
+    "crates/sidecar-proto",
+    "crates/sidecar-world",
+    "crates/sidecar-memory",
+    "crates/sidecar-voice",
+    "crates/sidecar-daemon",
+]
+resolver = "2"

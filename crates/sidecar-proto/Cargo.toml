@@ -1,0 +1,8 @@
+[package]
+name = "sidecar-proto"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Shared IPC control types and 20-byte binary PCM/viseme frame codec for Local AI NPC Sidecar"
+
+[dependencies]

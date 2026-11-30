@@ -1,0 +1,9 @@
+[package]
+name = "sidecar-voice"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Clause-stream splitter, Apache-2.0 Misaki-style G2P, Kokoro-82M voice blender, and 40fps ARKit 52 / 2D viseme mapper"
+
+[dependencies]
+sidecar-proto = { path = "../sidecar-proto" }

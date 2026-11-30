@@ -1,0 +1,11 @@
+{
+  "allowed_actions": [
+    "open_shop",
+    "offer_repair",
+    "refuse_service",
+    "call_guards",
+    "point_to",
+    "follow_player",
+    "brew_potion"
+  ]
+}

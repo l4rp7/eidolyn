@@ -1,0 +1,12 @@
+[package]
+name = "sidecar-daemon"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Single-binary Local AI NPC Sidecar daemon orchestrating Gemma 4 E2B (PLE), 5W Memory, Kokoro-82M, and localhost game IPC"
+
+[dependencies]
+sidecar-proto = { path = "../sidecar-proto" }
+sidecar-world = { path = "../sidecar-world" }
+sidecar-memory = { path = "../sidecar-memory" }
+sidecar-voice = { path = "../sidecar-voice" }

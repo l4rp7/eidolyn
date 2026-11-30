@@ -1,0 +1,9 @@
+version: 1
+flags:
+  quest_crypt_03: false
+  ending_amnesia: false
+  iron_guild_hostile: false
+
+spoiler_guards:
+  - flag: quest_crypt_03
+    prompt_guard: "Never mention the Hollow King's betrayal or poisoned foundry wells."

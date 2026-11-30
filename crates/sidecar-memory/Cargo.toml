@@ -1,0 +1,9 @@
+[package]
+name = "sidecar-memory"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "5W episodic memory, RRF hybrid retrieval, ACT-R decay, 50m/15m spatial prefetch, and 1450-token prompt assembler"
+
+[dependencies]
+sidecar-world = { path = "../sidecar-world" }

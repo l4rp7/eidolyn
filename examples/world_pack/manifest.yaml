@@ -1,0 +1,5 @@
+world_name: Ironhaven
+version: 1
+model: gemma-4-e2b
+fallback_model: none
+embedding_dim: 384

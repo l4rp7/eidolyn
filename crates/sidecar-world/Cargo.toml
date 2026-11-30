@@ -1,0 +1,8 @@
+[package]
+name = "sidecar-world"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Declarative world_pack loader, spoiler-gate evaluator, and speech-first GBNF grammar compiler"
+
+[dependencies]
