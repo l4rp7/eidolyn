@@ -1,8 +1,11 @@
+
 //! Real-time Voice & Zero-VRAM Animation pipeline:
 //! - Incremental speech-first JSON clause splitter (streams clauses to Kokoro-82M before full JSON completes)
 //! - Pure-Rust Apache-2.0 Misaki-compatible lexicon G2P + OOV rule fallback (zero GPL-3.0 eSpeak NG)
 //! - Zero-VRAM 40 fps `pred_dur` IPA-to-ARKit-52 + 2D Preston Blair viseme mapper with 60ms smoothing
 //! - 16 kHz PCM energy/VAD speech boundary detector for Gemma 4 E2B native audio input
+
+pub mod audio;
 
 /// Incremental splitter that extracts spoken clauses from a streaming JSON `"speech"` value.
 #[derive(Debug, Default)]

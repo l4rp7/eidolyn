@@ -1,4 +1,7 @@
+
 //! 5W Episodic Memory, RRF Hybrid Search, ACT-R Decay, Spatial Hysteresis, and 1,450-Token Prompt Assembler.
+
+pub mod persist;
 
 use sidecar_world::{NpcManifest, WorldPack};
 use std::collections::{HashMap, HashSet};
@@ -129,9 +132,9 @@ impl Episode5W {
 }
 
 pub struct MemoryEngine {
-    next_id: u64,
-    episodes: HashMap<String, Vec<Episode5W>>,
-    states: HashMap<String, PersonalityState>,
+    pub(crate) next_id: u64,
+    pub(crate) episodes: HashMap<String, Vec<Episode5W>>,
+    pub(crate) states: HashMap<String, PersonalityState>,
     tiers: HashMap<String, ResidencyTier>,
     rolling_chat: HashMap<String, Vec<(String, String)>>,
 }
@@ -416,7 +419,7 @@ fn tokenize_words(s: &str) -> Vec<String> {
         .collect()
 }
 
-fn embed_trigrams(s: &str) -> [f32; 32] {
+pub(crate) fn embed_trigrams(s: &str) -> [f32; 32] {
     let mut v = [0.0_f32; 32];
     let bytes = s.to_lowercase().into_bytes();
     if bytes.len() < 3 {
