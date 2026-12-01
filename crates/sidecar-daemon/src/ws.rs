@@ -106,6 +106,7 @@ pub fn write_ws_frame<W: Write>(writer: &mut W, opcode: u8, payload: &[u8]) -> R
 }
 
 /// Writes a masked client-to-server WebSocket frame (useful for integration tests and Rust clients).
+#[cfg(test)]
 pub fn write_ws_client_frame<W: Write>(writer: &mut W, opcode: u8, payload: &[u8]) -> Result<(), String> {
     let mask = [0x37u8, 0xFA, 0x21, 0x3D];
     let mut header = Vec::with_capacity(14);

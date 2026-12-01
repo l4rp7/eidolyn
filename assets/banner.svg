@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-label="eidolyn — Local AI NPC Runtime">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F17"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="240" rx="16" fill="url(#bg)"/>
+  <rect x="0" y="236" width="960" height="4" fill="url(#glow)"/>
+
+  <!-- Subtle architectural grid dots -->
+  <g fill="#334155" opacity="0.45">
+    <circle cx="820" cy="48" r="2"/><circle cx="852" cy="48" r="2"/><circle cx="884" cy="48" r="2"/><circle cx="916" cy="48" r="2"/>
+    <circle cx="820" cy="80" r="2"/><circle cx="852" cy="80" r="2"/><circle cx="884" cy="80" r="2"/><circle cx="916" cy="80" r="2"/>
+    <circle cx="820" cy="112" r="2"/><circle cx="852" cy="112" r="2"/><circle cx="884" cy="112" r="2"/><circle cx="916" cy="112" r="2"/>
+    <circle cx="820" cy="144" r="2"/><circle cx="852" cy="144" r="2"/><circle cx="884" cy="144" r="2"/><circle cx="916" cy="144" r="2"/>
+    <circle cx="820" cy="176" r="2"/><circle cx="852" cy="176" r="2"/><circle cx="884" cy="176" r="2"/><circle cx="916" cy="176" r="2"/>
+  </g>
+
+  <!-- Geometric Eidolyn Emblem -->
+  <g transform="translate(64, 62)">
+    <polygon points="58,4 110,34 110,94 58,124 6,94 6,34" fill="none" stroke="url(#accent)" stroke-width="3"/>
+    <polygon points="58,24 92,44 92,84 58,104 24,84 24,44" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.7"/>
+    <circle cx="58" cy="64" r="14" fill="url(#accent)"/>
+    <circle cx="58" cy="64" r="5" fill="#0B0F17"/>
+  </g>
+
+  <!-- Wordmark & Tagline -->
+  <text x="212" y="114" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="60" font-weight="700" letter-spacing="-1.5" fill="#F8FAFC">eidolyn</text>
+  <text x="214" y="152" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#94A3B8">Local AI NPC Runtime for Unity, Unreal &amp; Godot</text>
+
+  <!-- Spec pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#E2E8F0">
+    <rect x="214" y="172" width="134" height="26" rx="13" fill="#1E293B" stroke="#334155"/>
+    <text x="281" y="189" text-anchor="middle">Gemma 4 E2B</text>
+
+    <rect x="358" y="172" width="124" height="26" rx="13" fill="#1E293B" stroke="#334155"/>
+    <text x="420" y="189" text-anchor="middle">Kokoro-82M</text>
+
+    <rect x="492" y="172" width="136" height="26" rx="13" fill="#1E293B" stroke="#334155"/>
+    <text x="560" y="189" text-anchor="middle">~1.9 GB VRAM</text>
+
+    <rect x="638" y="172" width="114" height="26" rx="13" fill="#0F2942" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="695" y="189" text-anchor="middle" fill="#7DD3FC">Apache 2.0</text>
+  </g>
+</svg>

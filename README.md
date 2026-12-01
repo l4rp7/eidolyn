@@ -1,33 +1,110 @@
-# npc-sidecar
+<p align="center">
+  <img src="assets/banner.svg" alt="eidolyn — Local AI NPC Runtime" width="100%">
+</p>
 
-Commercial-safe (**Apache 2.0**), single-binary local AI NPC sidecar daemon designed to plug into **Unity, Unreal Engine 5, or Godot** with minimal integration code.
+<p align="center">
+  <a href="https://github.com/l4rp7/eidolyn/actions/workflows/ci.yml"><img src="https://github.com/l4rp7/eidolyn/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="Apache 2.0"></a>
+  <img src="https://img.shields.io/badge/rust-zero--dep%20workspace-orange.svg" alt="Rust">
+  <img src="https://img.shields.io/badge/model-Gemma%204%20E2B%20(no%20fallback)-38bdf8.svg" alt="Gemma 4 E2B">
+  <img src="https://img.shields.io/badge/gpl--free-100%25%20commercial--safe-10b981.svg" alt="Commercial Safe">
+</p>
 
-## Architecture Highlights
+**`eidolyn`** is a standalone, single-binary Rust sidecar daemon that gives every NPC in your game persistent 5W episodic memory, spoiler-gated lore, distinct blended voices, 40 fps lip-sync, and grammar-locked Behavior Tree actions—running **100% locally** alongside a 3D game in **~1.9 GB active GPU VRAM**.
 
-- **Single Primary Model (No Fallback):** Built around **[Gemma 4 E2B](https://huggingface.co/google/gemma-4-E2B-it)** (Apache 2.0) running via `llama-server` with memory-mapped Per-Layer Embeddings (`-ot "per_layer_token_embd\.weight=CPU" -lm mmap -lzm on`), `q8_0` KV cache, `--reasoning off --reasoning-budget 0`, and `--cache-ram 1024` (~1.9 GB active GPU VRAM).
-- **Drop-In `world_pack/` Folder:** Describe your entire game in `manifest.yaml`, `lore.md` (with `@requires:` spoiler gates), `story_graph.yaml`, `actions.json` (compiled into speech-first GBNF), and `npcs/*.yaml`.
-- **Zero Talk-Time Disk I/O:** Spatial proximity hysteresis (**COLD > 65m** -> **WARM_RAM <= 50m** -> **HOT_VRAM <= 15m**) + 5W episodic memory with RRF hybrid search, ACT-R decay, and a hard **1,450-token** Zone A / Zone B prompt ceiling.
-- **Voice & Zero-VRAM 40 fps Lip-Sync:** Clause-streamed **[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)** (Apache 2.0) on CPU using pure-Rust Misaki-style G2P (zero GPL-3.0 eSpeak NG) + ARKit 52 / 2D Preston Blair viseme output.
+Drop one declarative `world_pack/` folder next to your game, attach a ~100-line client component in **Unity, Unreal Engine 5, or Godot 4**, and talk to your cast over `ws://127.0.0.1:7777`.
 
-## Quick Start
+## Why eidolyn?
+
+| Problem | How `eidolyn` Solves It |
+| :--- | :--- |
+| **VRAM blown out by a 3D game + LLM** | Offloads [Gemma 4 E2B](https://huggingface.co/google/gemma-4-E2B-it) Per-Layer Embeddings to memory-mapped host RAM (`-ot "per_layer_token_embd\.weight=CPU" -lm mmap -lzm on`) with `q8_0` KV caching (~1.9 GB active GPU VRAM). |
+| **Disk I/O stalls when talking to NPCs** | Spatial hysteresis tiers (**COLD > 65m** → **WARM_RAM ≤ 50m** → **HOT_VRAM ≤ 15m**) pre-warm each NPC's static persona KV prefix before the player presses Talk. |
+| **Context bloat over 50-hour campaigns** | Hard **1,450-token** prompt ceiling (**650 Zone A** KV-cached + **800 Zone B** dynamic) backed by 5W episodic memory, RRF hybrid retrieval, ACT-R decay, and idle-only reflection. |
+| **NPCs breaking character or spoiling quests** | Declarative `lore.md` `@requires:` spoiler gates, speech-first GBNF action grammars, and continuous exponential drift on `[trust, fear, anger, loyalty]`. |
+| **Every NPC sounding identical & GPL risk** | Per-NPC blended [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) voice vectors on CPU using Apache-2.0 [Misaki](https://github.com/hexgrad/misaki)-style G2P (zero GPL-3.0 eSpeak NG) + zero-VRAM 40 fps ARKit 52 / 2D visemes. |
+
+## 30-Second Quickstart
 
 ```bash
-# Run all unit tests across all 5 crates
+# 1. Clone and verify all 13 unit + live RFC 6455 WebSocket integration tests
+git clone https://github.com/l4rp7/eidolyn.git
+cd eidolyn
 cargo test --workspace
 
-# Run the end-to-end self-test against examples/world_pack
+# 2. Run the self-test against the included 3-NPC Ironhaven village pack
 cargo run -p sidecar-daemon -- --world examples/world_pack --self-test
 
-# Launch the localhost daemon on port 7777
-cargo run -p sidecar-daemon -- --world examples/world_pack --port 7777
+# 3. Boot the local WebSocket daemon (mock voice/speech mode, no GGUF needed yet)
+cargo run -p sidecar-daemon -- --world examples/world_pack --save ironhaven.tsv --port 7777
+
+# 4. In a second terminal, walk around Ironhaven and chat live
+python3 examples/playtest.py
 ```
+
+To run with live **Gemma 4 E2B** inference via `llama-server`:
+
+```bash
+cargo run --release -p sidecar-daemon -- \
+  --world examples/world_pack \
+  --model models/gemma-4-E2B-it-Q4_K_M.gguf \
+  --mmproj models/mmproj-gemma-4-E2B-audio.gguf \
+  --save ironhaven.tsv \
+  --port 7777
+```
+
+## Drop-In `world_pack/` Format
+
+Any game teaches `eidolyn` its entire story and cast through one declarative folder:
+
+```text
+world_pack/
+├── manifest.yaml                # World metadata & embedding dimension
+├── lore.md                      # H2 lore shards with @requires: spoiler-gate expressions
+├── story_graph.yaml             # Global story flags & anti-spoiler prompt guards
+├── actions.json                 # Valid engine commands compiled to speech-first GBNF
+└── npcs/
+    ├── torin_blacksmith.yaml    # Persona, scopes, Kokoro voice blend, initial mood floats
+    ├── mara_alchemist.yaml
+    └── captain_vance.yaml
+```
+
+## Engine Integration
+
+Connect any engine over `ws://127.0.0.1:7777` using the included thin clients:
+
+- **Unity (C#):** `sdks/unity/NpcSidecarClient.cs` — auto-launches the daemon with `--parent-pid`, streams JSON `npc_turn` events, and decodes 20-byte `NPCS` binary PCM + 40 fps viseme frames.
+- **Godot 4 (GDScript):** `sdks/godot/npc_sidecar_client.gd` — drop-in `WebSocketPeer` node emitting `npc_turn_received`, `viseme_track_received`, and `pcm_audio_received`.
+- **Unreal Engine 5 (C++):** `sdks/unreal/NpcSidecarComponent.h` — Blueprint-spawnable `UActorComponent` contract for MetaHuman Live Link visemes and Behavior Tree blackboards.
 
 ## Workspace Layout
 
-- `crates/sidecar-proto` — JSON control helpers + 20-byte binary PCM/viseme frame codec
-- `crates/sidecar-world` — `world_pack/` parser, spoiler-gate evaluator, speech-first GBNF compiler
-- `crates/sidecar-memory` — 5W memory, RRF hybrid retrieval, ACT-R decay, 50m/15m hysteresis, 1,450-token assembler
-- `crates/sidecar-voice` — incremental clause splitter, Apache-2.0 G2P, Kokoro voice blender, 40 fps viseme mapper
-- `crates/sidecar-daemon` — standalone daemon binary, Gemma 4 E2B PLE launcher config, parent-PID watchdog, TCP server
-- `sdks/unity` & `sdks/unreal` — drop-in engine client SDKs
-- `examples/world_pack` — 3-NPC Ironhaven village pack
+```text
+eidolyn/
+├── crates/
+│   ├── sidecar-proto/     # JSON control helpers + 20-byte NPCS binary PCM/viseme frame codec
+│   ├── sidecar-world/     # world_pack/ loader, boolean spoiler gates, speech-first GBNF compiler
+│   ├── sidecar-memory/    # 5W memory, RRF + ACT-R decay, LRU KV-slot pool, atomic savefiles
+│   ├── sidecar-voice/     # Clause splitter, Apache-2.0 G2P, Kokoro voice blender, 40fps visemes
+│   └── sidecar-daemon/    # Pure-Rust RFC 6455 WebSocket server, llama-server supervisor, watchdog
+├── sdks/                  # Thin Unity (C#), Unreal 5 (C++), and Godot 4 (GDScript) clients
+├── examples/
+│   ├── world_pack/        # Ready-to-run 3-NPC Ironhaven village pack
+│   └── playtest.py        # Zero-dependency Python WebSocket playtest CLI
+├── ARCHITECTURE.md        # Wire protocol, memory math, and VRAM/latency budgets
+└── CONTRIBUTING.md        # Build instructions & strict Apache-2.0/MIT dependency policy
+```
+
+## Commercial License Audit
+
+Every crate in `eidolyn` compiles with **zero external dependencies** under **Apache 2.0**, and the full recommended runtime stack is 100% commercially permissive:
+
+| Component | License | Commercial Shipping |
+| :--- | :--- | :--- |
+| `eidolyn` (this repo) | Apache 2.0 | Yes |
+| [Gemma 4 E2B](https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html) | Apache 2.0 | Yes |
+| [llama.cpp / llama-server](https://github.com/ggml-org/llama.cpp) | MIT | Yes |
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) + [Misaki](https://github.com/hexgrad/misaki) | Apache 2.0 | Yes |
+| [NVIDIA Audio2Face-3D](https://github.com/NVIDIA/Audio2Face-3D) *(optional)* | MIT | Yes |
+
+See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the wire protocol, KV-slot isolation rules, and memory formulas.
