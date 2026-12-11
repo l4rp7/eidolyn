@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use Eidolyn in your research or projects, please cite it using these metadata."
+type: software
+title: "Eidolyn: Local AI NPC Runtime in Rust with Gemma 4 E2B, Kokoro-82M Voices, and 5W Episodic Memory"
+version: "0.1.0"
+date-released: "2026-12-11"
+license: Apache-2.0
+repository-code: "https://github.com/l4rp7/eidolyn"
+url: "https://l4rp7.github.io/"
+authors:
+  - family-names: "Bendkule"
+    given-names: "Shlok"
+    alias: "l4rp7"
+    orcid: "https://orcid.org/0009-0004-8376-4387"
+keywords:
+  - game-ai
+  - npc-runtime
+  - local-llm
+  - episodic-memory
+  - text-to-speech
+  - Rust
