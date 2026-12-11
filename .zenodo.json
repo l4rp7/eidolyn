@@ -1,0 +1,19 @@
+{
+  "title": "Eidolyn: Local AI NPC Runtime in Rust (Gemma 4 E2B, Kokoro-82M Voices, 5W Episodic Memory)",
+  "upload_type": "software",
+  "description": "Commercial-safe local AI NPC sidecar runtime in Rust for Unity, Unreal, and Godot featuring Gemma 4 E2B, Kokoro-82M voice synthesis, spatial 5W episodic memory, and zero-VRAM 40fps lip-sync.",
+  "creators": [
+    {
+      "name": "Bendkule, Shlok",
+      "orcid": "0009-0004-8376-4387"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "game-ai",
+    "npc-runtime",
+    "local-llm",
+    "episodic-memory",
+    "Rust"
+  ]
+}
