@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/l4rp7/eidolyn/actions/workflows/ci.yml"><img src="https://github.com/l4rp7/eidolyn/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="Apache 2.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25083226"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25083226.svg" alt="DOI 10.5281/zenodo.25083226"></a>
   <img src="https://img.shields.io/badge/rust-zero--dep%20workspace-orange.svg" alt="Rust">
   <img src="https://img.shields.io/badge/model-Gemma%204%20E2B%20(no%20fallback)-38bdf8.svg" alt="Gemma 4 E2B">
   <img src="https://img.shields.io/badge/gpl--free-100%25%20commercial--safe-10b981.svg" alt="Commercial Safe">
