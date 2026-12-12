@@ -1,8 +1,14 @@
 [package]
 name = "sidecar-world"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
+authors = ["Shlok Bendkule"]
 license = "Apache-2.0"
-description = "Declarative world_pack loader, spoiler-gate evaluator, and speech-first GBNF grammar compiler"
+description = "Declarative world_pack loader, boolean spoiler-gate evaluator, and speech-first GBNF grammar compiler for Eidolyn"
+repository = "https://github.com/l4rp7/eidolyn"
+homepage = "https://l4rp7.github.io/"
+readme = "../../README.md"
+keywords = ["game-ai", "npc", "world-pack", "gbnf", "narrative"]
+categories = ["game-development", "parsing"]
 
 [dependencies]

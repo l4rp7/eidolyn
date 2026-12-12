@@ -520,4 +520,57 @@ mod tests {
             .unwrap();
         assert!(total <= PROMPT_TOKEN_CEILING);
     }
+
+    #[test]
+    fn rrf_retrieval_respects_spoiler_gates_and_recency() {
+        let mut world = sample_world();
+        let mut mem = MemoryEngine::new(&world);
+        mem.record_episode(
+            "torin",
+            "player",
+            "forged iron blades at the anvil",
+            1.0,
+            "forge",
+            "trade",
+            0.7,
+            None,
+        );
+        mem.record_episode(
+            "torin",
+            "player",
+            "uncovered the secret royal betrayal at the anvil",
+            9.0,
+            "forge",
+            "plot",
+            0.99,
+            Some("act2_unlocked".into()),
+        );
+        // Gate locked: spoiler-gated episode must not be retrieved
+        let top_locked = mem.retrieve_top_k("torin", "royal betrayal anvil", 10.0, &world.story_flags, 5);
+        assert_eq!(top_locked.len(), 1);
+        assert!(top_locked[0].what.contains("iron blades"));
+
+        // Gate unlocked: both episodes eligible, high-importance recent gated match ranks #1
+        world.story_flags.insert("act2_unlocked".into(), true);
+        let top_open = mem.retrieve_top_k("torin", "royal betrayal anvil", 10.0, &world.story_flags, 5);
+        assert_eq!(top_open.len(), 2);
+        assert!(top_open[0].what.contains("royal betrayal"));
+    }
+
+    #[test]
+    fn atomic_snapshot_save_and_reload_preserves_episodes() {
+        let world = sample_world();
+        let mut mem = MemoryEngine::new(&world);
+        mem.record_episode("torin", "player", "repaired bellows", 4.5, "forge", "help", 0.8, None);
+        let p = std::env::temp_dir().join("eidolyn_unit_snapshot_test.tsv");
+        mem.save_snapshot(&p).unwrap();
+
+        let mut loaded = MemoryEngine::new(&world);
+        let count = loaded.load_snapshot(&p).unwrap();
+        let _ = std::fs::remove_file(&p);
+        assert_eq!(count, 1);
+        let hits = loaded.retrieve_top_k("torin", "bellows", 5.0, &world.story_flags, 5);
+        assert_eq!(hits.len(), 1);
+        assert_eq!(hits[0].what, "repaired bellows");
+    }
 }

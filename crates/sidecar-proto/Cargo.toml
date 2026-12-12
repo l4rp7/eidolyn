@@ -1,8 +1,14 @@
 [package]
 name = "sidecar-proto"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
+authors = ["Shlok Bendkule"]
 license = "Apache-2.0"
-description = "Shared IPC control types and 20-byte binary PCM/viseme frame codec for Local AI NPC Sidecar"
+description = "Shared IPC control types and 20-byte binary PCM/viseme frame codec for the Eidolyn local AI NPC sidecar"
+repository = "https://github.com/l4rp7/eidolyn"
+homepage = "https://l4rp7.github.io/"
+readme = "../../README.md"
+keywords = ["game-ai", "npc", "ipc", "protocol", "viseme"]
+categories = ["game-development", "encoding"]
 
 [dependencies]

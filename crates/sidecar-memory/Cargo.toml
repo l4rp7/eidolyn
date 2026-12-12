@@ -1,9 +1,15 @@
 [package]
 name = "sidecar-memory"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
+authors = ["Shlok Bendkule"]
 license = "Apache-2.0"
-description = "5W episodic memory, RRF hybrid retrieval, ACT-R decay, 50m/15m spatial prefetch, and 1450-token prompt assembler"
+description = "5W episodic memory, RRF hybrid retrieval, ACT-R decay, 50m/15m spatial prefetch, and 1450-token prompt assembler for Eidolyn"
+repository = "https://github.com/l4rp7/eidolyn"
+homepage = "https://l4rp7.github.io/"
+readme = "../../README.md"
+keywords = ["game-ai", "npc", "episodic-memory", "act-r", "rrf"]
+categories = ["game-development", "algorithms"]
 
 [dependencies]
-sidecar-world = { path = "../sidecar-world" }
+sidecar-world = { version = "0.2.0", path = "../sidecar-world" }

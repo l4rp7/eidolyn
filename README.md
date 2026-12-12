@@ -28,7 +28,7 @@ Drop one declarative `world_pack/` folder next to your game, attach a ~100-line 
 ## 30-Second Quickstart
 
 ```bash
-# 1. Clone and verify all 13 unit + live RFC 6455 WebSocket integration tests
+# 1. Clone and verify all 15 unit + live RFC 6455 WebSocket integration tests
 git clone https://github.com/l4rp7/eidolyn.git
 cd eidolyn
 cargo test --workspace
@@ -109,3 +109,31 @@ Every crate in `eidolyn` compiles with **zero external dependencies** under **Ap
 | [NVIDIA Audio2Face-3D](https://github.com/NVIDIA/Audio2Face-3D) *(optional)* | MIT | Yes |
 
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the wire protocol, KV-slot isolation rules, and memory formulas.
+
+## Measured CPU Spatial-Memory Latency (`v0.2.0`)
+
+Reproduce on any machine with zero external crates:
+
+```bash
+cargo run --release -p sidecar-memory --example bench_spatial_memory
+```
+
+Measured on `x86_64` (`Intel Xeon 6985P-C`, `rustc 1.63.0`, `--release`, 11 independent trials):
+
+| Operation | Median | p95 | Throughput / Per-Unit |
+| :--- | ---: | ---: | ---: |
+| Spatial hysteresis tick (64 active NPCs) | **2.97 µs** | 3.32 µs | **46.4 ns / NPC** |
+| FNV-1a Zone-A prefix hash + LRU KV-slot acquire | **520.0 ns** | 536.1 ns | 1,923,003 ops/s |
+| 5W Hybrid RRF + ACT-R retrieval (50 episodes) | **39.24 µs** | 39.80 µs | 25,484 q/s |
+| 5W Hybrid RRF + ACT-R retrieval (250 episodes) | **185.95 µs** | 191.34 µs | 5,378 q/s |
+| 5W Hybrid RRF + ACT-R retrieval (1,000 episodes) | **845.43 µs** | 888.02 µs | 1,183 q/s |
+| 5W Hybrid RRF + ACT-R retrieval (5,000 episodes) | **4,010.13 µs** | 4,171.36 µs | 249 q/s |
+| Full 1,450-token prompt assembly (50 episodes) | **41.33 µs** | 42.46 µs | 24,197 ops/s |
+| Full 1,450-token prompt assembly (250 episodes) | **190.88 µs** | 196.53 µs | 5,239 ops/s |
+| Full 1,450-token prompt assembly (1,000 episodes) | **777.25 µs** | 880.48 µs | 1,287 ops/s |
+| Atomic TSV snapshot load (1,000 episodes + embed) | **1,112.57 µs** | 1,137.99 µs | — |
+| Atomic TSV snapshot save (1,000 episodes, rename) | **10,149.49 µs** | 11,265.85 µs | — |
+
+## Author & Citation
+
+**Shlok Bendkule (`l4rp7`)** — ORCID [0009-0004-8376-4387](https://orcid.org/0009-0004-8376-4387) — [l4rp7.github.io](https://l4rp7.github.io/)

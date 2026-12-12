@@ -1,12 +1,18 @@
 [package]
 name = "sidecar-daemon"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
+authors = ["Shlok Bendkule"]
 license = "Apache-2.0"
-description = "Single-binary Local AI NPC Sidecar daemon orchestrating Gemma 4 E2B (PLE), 5W Memory, Kokoro-82M, and localhost game IPC"
+description = "Single-binary Eidolyn local AI NPC sidecar daemon orchestrating Gemma 4 E2B, 5W episodic memory, Kokoro-82M voices, and WebSocket IPC"
+repository = "https://github.com/l4rp7/eidolyn"
+homepage = "https://l4rp7.github.io/"
+readme = "../../README.md"
+keywords = ["game-ai", "npc", "websocket", "local-llm", "sidecar"]
+categories = ["game-development", "network-programming"]
 
 [dependencies]
-sidecar-proto = { path = "../sidecar-proto" }
-sidecar-world = { path = "../sidecar-world" }
-sidecar-memory = { path = "../sidecar-memory" }
-sidecar-voice = { path = "../sidecar-voice" }
+sidecar-proto = { version = "0.2.0", path = "../sidecar-proto" }
+sidecar-world = { version = "0.2.0", path = "../sidecar-world" }
+sidecar-memory = { version = "0.2.0", path = "../sidecar-memory" }
+sidecar-voice = { version = "0.2.0", path = "../sidecar-voice" }

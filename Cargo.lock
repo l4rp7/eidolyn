@@ -4,7 +4,7 @@ version = 3
 
 [[package]]
 name = "sidecar-daemon"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "sidecar-memory",
  "sidecar-proto",
@@ -14,22 +14,22 @@ dependencies = [
 
 [[package]]
 name = "sidecar-memory"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "sidecar-world",
 ]
 
 [[package]]
 name = "sidecar-proto"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "sidecar-voice"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "sidecar-proto",
 ]
 
 [[package]]
 name = "sidecar-world"
-version = "0.1.0"
+version = "0.2.0"

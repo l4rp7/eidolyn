@@ -1,9 +1,15 @@
 [package]
 name = "sidecar-voice"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
+authors = ["Shlok Bendkule"]
 license = "Apache-2.0"
-description = "Clause-stream splitter, Apache-2.0 Misaki-style G2P, Kokoro-82M voice blender, and 40fps ARKit 52 / 2D viseme mapper"
+description = "Clause-stream splitter, Apache-2.0 Misaki-style G2P, Kokoro-82M voice blender, and 40fps ARKit 52/2D viseme mapper for Eidolyn"
+repository = "https://github.com/l4rp7/eidolyn"
+homepage = "https://l4rp7.github.io/"
+readme = "../../README.md"
+keywords = ["game-ai", "npc", "tts", "viseme", "g2p"]
+categories = ["game-development", "multimedia::audio"]
 
 [dependencies]
-sidecar-proto = { path = "../sidecar-proto" }
+sidecar-proto = { version = "0.2.0", path = "../sidecar-proto" }
