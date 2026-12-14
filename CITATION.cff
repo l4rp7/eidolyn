@@ -3,8 +3,16 @@ message: "If you use Eidolyn in your research or projects, please cite it using 
 type: software
 title: "Eidolyn: Local AI NPC Runtime in Rust with Gemma 4 E2B, Kokoro-82M Voices, and 5W Episodic Memory"
 version: "0.2.0"
-date-released: "2026-12-12"
+date-released: "2026-12-13"
 license: Apache-2.0
+doi: "10.6084/m9.figshare.35306332"
+identifiers:
+  - type: doi
+    value: "10.6084/m9.figshare.35306332"
+    description: "Figshare Preprint (pq-lattice-rs & Eidolyn v0.2.0)"
+  - type: doi
+    value: "10.5281/zenodo.25083226"
+    description: "Zenodo Archive v0.2.0"
 repository-code: "https://github.com/l4rp7/eidolyn"
 url: "https://l4rp7.github.io/"
 authors:

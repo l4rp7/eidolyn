@@ -11,6 +11,10 @@
   <img src="https://img.shields.io/badge/gpl--free-100%25%20commercial--safe-10b981.svg" alt="Commercial Safe">
 </p>
 
+
+<p align="center">
+  <strong>Author:</strong> <a href="https://l4rp7.github.io/">Shlok Bendkule</a> · <a href="https://orcid.org/0009-0004-8376-4387">ORCID 0009-0004-8376-4387</a> · <a href="https://doi.org/10.6084/m9.figshare.35306332">Figshare Preprint DOI</a>
+</p>
 **`eidolyn`** is a standalone, single-binary Rust sidecar daemon that gives every NPC in your game persistent 5W episodic memory, spoiler-gated lore, distinct blended voices, 40 fps lip-sync, and grammar-locked Behavior Tree actions—running **100% locally** alongside a 3D game in **~1.9 GB active GPU VRAM**.
 
 Drop one declarative `world_pack/` folder next to your game, attach a ~100-line client component in **Unity, Unreal Engine 5, or Godot 4**, and talk to your cast over `ws://127.0.0.1:7777`.
