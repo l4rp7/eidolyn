@@ -411,7 +411,7 @@ mod tests {
         let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
         let world_dir = manifest_dir.join("../../examples/world_pack");
         let world = WorldPack::load_from_dir(&world_dir).expect("load sample world_pack");
-        let save_file = PathBuf::from("/tmp/npc_sidecar_test_save.tsv");
+        let save_file = std::env::temp_dir().join("npc_sidecar_test_save.tsv");
         let _ = std::fs::remove_file(&save_file);
 
         let state = Arc::new(Mutex::new(SidecarState {
